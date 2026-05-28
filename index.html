@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="DATOS/css/style.css">
+    <link rel="icon" href="DATOS/img/radio.mp3" type="image/x-icon">
+
+    <title>Para Cristina ✨</title>
+</head>
+<body>
+
+    <!-- Música -->
+    <audio id="musica_nueva" loop>
+    <source src="DATOS/img/radio.mp3" type="audio/mpeg">
+</audio>
+
+<div id="pantalla_inicio" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background-color: rgba(0,0,0,0.95); display: flex; justify-content: center; align-items: center; z-index: 999999;">
+    <button onclick="reproducirMusica()" style="padding: 20px 40px; font-size: 20px; font-weight: bold; background-color: #ffd6ff; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0px 0px 20px rgba(255,214,255,0.6);">
+        🎵Radio - Lana del Rey
+    </button>
+</div>
+
+    <!-- CARTA OCULTA -->
+<div id="carta" class="overlay oculto">
+
+    <div class="carta-box">
+
+        <h2>Para Cristina ❤️</h2>
+
+        <p>
+
+            Sé que ahora mismo estás pasando por mucha presión, 
+            nervios y que todo gira alrededor de exámenes, apuntes y 
+            miedo a no llegar a todo. Pero quiero que recuerdes algo muy 
+            importante: llevas muchísimo tiempo esforzándote, sacrificando
+            tiempo, descansos y en general tu vida entera. Estos exámenes
+            no definen todo lo que vales ni lo que eres capaz de hacer, no lo olvides. <br><br>
+
+            Pase lo que pase, estoy muy orgullosa de ti y me alegra haber podido
+            acompañarte en el final de esta etapa de tu vida, aunque haya sido en la distancia y
+            a través de la pantallita de tu móvil.<br><br>
+
+            Eres muy inteligente, valiente y sobre todo, muy especial para mí. Ojalá
+            pudiera estar ahí contigo para animarte y darte un abrazo muy fuerte. Pero
+            como eso no es posible hasta que pase todo este caos, quiero enviarte unas
+            flores virtuales para que te den suerte (como has podido observar, me encanta
+            regalarte flores en cualquier formato XD).<br><br><br>
+            
+
+            Ahora respira hondo, concéntrate y hazlo lo mejor que puedas.<br>
+            Vas a conseguirlo ✨<br>
+            Y cuando todo esto pase… lo celebraremos<br><br>
+
+
+            Te quiero mucho❤️ Gambare Gambare!!<br>
+
+            Arancha
+        </p>
+
+        <button onclick="cerrarCarta()">Cerrar</button>
+
+    </div>
+
+</div>
+
+    <script>
+
+function reproducirMusica() {
+    const audio = document.getElementById("musica_nueva");
+    const capaInicio = document.getElementById("pantalla_inicio");
+    
+    // 1. Ocultamos la capa del botón inmediatamente
+    if (capaInicio) {
+        capaInicio.style.display = "none";
+    }
+
+    // 2. Intentamos reproducir la música
+    audio.play()
+        .then(() => {
+            console.log("Música iniciada correctamente.");
+        })
+        .catch((error) => {
+            console.log("El navegador bloqueó el audio. Activando modo de rescate...", error);
+            
+            // MODO DE RESCATE: Si el navegador es extremadamente estricto, 
+            // la música sonará en cuanto el usuario haga un clic en CUALQUIER parte de la pantalla.
+            const rescate = () => {
+                audio.play();
+                document.removeEventListener("click", rescate);
+            };
+            document.addEventListener("click", rescate);
+        });
+}
+
+// Conserva tus otras funciones intactas debajo de la nueva:
+function mostrarCarta() {
+    document.getElementById("carta").classList.remove("oculto");
+}
+
+function cerrarCarta() {
+    document.getElementById("carta").classList.add("oculto");
+}
+
+function mostrarCarta() {
+    document.getElementById("carta").classList.remove("oculto");
+}
+
+function cerrarCarta() {
+    document.getElementById("carta").classList.add("oculto");
+}
+
+</script>
+
+    <!-- Carta -->
+        
+
+    <!-- Estrellas -->
+    <div class="stars"></div>
+
+    <!-- Planetas -->
+    <div class="planet planet1"></div>
+    <div class="planet planet2"></div>
+    <div class="moon"></div>
+
+    <!-- Título -->
+    <div class="greetings">
+        <span>C</span>
+        <span>R</span>
+        <span>I</span>
+        <span>S</span>
+        <span>T</span>
+        <span>I</span>
+        <span>N</span>
+        <span>A</span>
+    </div>
+
+    <div class="description">
+        <span>✨ PARA LA CHICA QUE PUEDE CON TODO!! ✨</span>
+    </div>
+
+    <!-- BOTONES -->
+    
+
+        <div class="button">
+            <button onclick="mostrarCarta()">
+                💌 CARTITA
+ 
+            </button>
+            
+        </div>
+
+        <div class="buttons-container">
+
+        <div class="button">
+            <button>
+                <a href="DATOS/FLORES.html">🌸 Te regalo estas flores virtuales </a>
+            </button>
+        </div>
+  
+
+    </div>
+<script>
+
+
+</script>
+
+</html>
